@@ -1,5 +1,11 @@
 import Link from "next/link";
 import { Button } from "../ui/button";
+import {
+    Show,
+    SignInButton,
+    SignOutButton,
+    UserButton,
+} from "@clerk/nextjs";
 
 const navLinks = [
     { label: "Explore", href: "#explore" },
@@ -9,7 +15,7 @@ const navLinks = [
 
 export default function Navbar() {
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-mx">
+        <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
             <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
                 <div className="flex items-center gap-8">
                     <Link
@@ -40,10 +46,19 @@ export default function Navbar() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <Button variant="ghost" size="sm" className="hidden sm:inline-flex">
-                        Sign in
-                    </Button>
-                    <Button size="sm">Share project</Button>
+                    <Show when="signed-out">
+                        <SignInButton>
+                            <Button size="sm">Sign in</Button>
+                        </SignInButton>
+                    </Show>
+                    <Show when="signed-in">
+                        <SignOutButton>
+                            <Button variant="outline" size="sm">
+                                Sign out
+                            </Button>
+                        </SignOutButton>
+                        <UserButton />
+                    </Show>
                 </div>
             </nav>
         </header>
