@@ -1,15 +1,15 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import HeroSection from "@/components/landing-page/hero-section";
+import FeatureSection from "@/components/landing-page/feature-section";
+import ResentlyLaunchProducts from "@/components/landing-page/resently-launch-products";
 
 export default function Home() {
   return (
     <div>
-      <Button variant={"link"}>button link</Button>
-      <Button variant={"outline"}>button outline</Button>
-      <Button variant={"default"}>button default</Button>
-      <Button variant={"secondary"}>button secondary</Button>
-      <Button variant={"destructive"}>button destructive</Button>
-      <Button variant={"ghost"} size={"lg"}>button ghost</Button>
+      <HeroSection />
+      <FeatureSection />
+      <ResentlyLaunchProducts />
     </div>
   );
 }

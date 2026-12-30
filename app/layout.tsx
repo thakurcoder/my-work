@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Smooch_Sans, PT_Sans, Lato, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/common/Navbar";
+import Footer from "@/components/common/Footer";
 
 const smoochSans = Smooch_Sans({
   variable: "--font-smooch-sans",
@@ -37,9 +39,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${smoochSans.className} ${ptSans.variable}${lato.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${smoochSans.variable} ${ptSans.variable} ${lato.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
